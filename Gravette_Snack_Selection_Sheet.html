@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravette Volleyball — Snack Selection Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f8f6;
+    color: #0d0d0d;
+    padding: 40px 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #0d0d0d;
+  }
+
+  .logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logos img {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .logo-divider {
+    width: 1px;
+    height: 48px;
+    background: #ccc;
+  }
+
+  .header-text {
+    text-align: right;
+  }
+
+  .header-text h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+  }
+
+  .intro {
+    background: #0d0d0d;
+    color: #f8f8f6;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .intro p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e0e0dc;
+  }
+
+  .intro p + p {
+    margin-top: 10px;
+  }
+
+  .intro strong {
+    color: #F5820A;
+  }
+
+  .category-section {
+    margin-bottom: 32px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .category-label {
+    background: #0d0d0d;
+    color: #F5820A;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .category-desc {
+    font-size: 13px;
+    color: #666;
+  }
+
+  .level-group {
+    margin-bottom: 12px;
+  }
+
+  .level-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .level-tag span {
+    display: inline-block;
+    background: #f0ede6;
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+
+  .product-card {
+    background: #fff;
+    border: 1px solid #e0ddd6;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    border-color: #F5820A;
+    background: #fffaf5;
+  }
+
+  .product-card.selected {
+    border-color: #F5820A;
+    background: #fff7ee;
+  }
+
+  .product-card.selected .checkbox {
+    background: #F5820A;
+    border-color: #F5820A;
+  }
+
+  .product-card.selected .checkbox::after {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  .product-card.in-program {
+    border-color: #F5820A;
+    border-width: 1.5px;
+  }
+
+  .product-card.in-program .program-badge {
+    display: inline-block;
+  }
+
+  .program-badge {
+    display: none;
+    position: absolute;
+    top: -1px;
+    right: 10px;
+    background: #F5820A;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 0 0 5px 5px;
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .product-info {
+    flex: 1;
+  }
+
+  .product-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0d0d0d;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: #777;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e5e2db;
+    margin: 8px 0 20px;
+  }
+
+  .footer-note {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.7;
+  }
+
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #F5820A;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: background 0.15s;
+  }
+
+  .print-btn:hover { background: #d9720a; }
+
+  .selection-summary {
+    background: #fff;
+    border: 1px solid #e0ddd6;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 28px;
+    display: none;
+  }
+
+  .selection-summary.visible { display: block; }
+
+  .selection-summary h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0d0d0d;
+  }
+
+  .selected-list {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.8;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #666;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: border-color 0.15s;
+  }
+
+  .reset-btn:hover { border-color: #F5820A; color: #F5820A; }
+
+  @media print {
+    .print-btn, .reset-btn { display: none !important; }
+    body { padding: 20px; background: #fff; }
+    .product-card { break-inside: avoid; }
+    .category-section { break-inside: avoid; }
+
+    .selection-summary { display: block !important; border: 1.5px solid #0d0d0d; }
+    .selection-summary.visible { display: block !important; }
+
+    .product-card.selected {
+      border: 2px solid #0d0d0d !important;
+      background: #fff !important;
+    }
+
+    .product-card.selected .checkbox {
+      background: #fff !important;
+      border: 2px solid #0d0d0d !important;
+      position: relative;
+    }
+
+    .product-card.selected .checkbox::after {
+      content: '';
+      display: block;
+      width: 10px;
+      height: 6px;
+      border-left: 2.5px solid #0d0d0d;
+      border-bottom: 2.5px solid #0d0d0d;
+      transform: rotate(-45deg) translate(1px, -1px);
+      position: absolute;
+    }
+
+    .product-card.selected .product-name {
+      font-weight: 700;
+    }
+
+    .program-badge {
+      color: #0d0d0d !important;
+      background: #eee !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">&#128438; Print this sheet</button>
+
+<div class="header">
+  <div class="logos">
+    <img src="https://cdn.shopify.com/s/files/1/0916/0458/2767/files/Gravette.png?v=1776803833" alt="Gravette High School" onerror="this.style.display='none'">
+    <div class="logo-divider"></div>
+    <img src="https://cdn.shopify.com/s/files/1/0916/0458/2767/files/Wellsnax_Logo.png" alt="WellSnax" onerror="this.style.display='none'" style="height:40px;">
+  </div>
+  <div class="header-text">
+    <h1>Snack Selection Sheet</h1>
+    <p>Gravette Volleyball &mdash; 2026 Season</p>
+  </div>
+</div>
+
+<div class="intro">
+  <p>The snacks below are organized by our sports dietitian into <strong>four categories</strong> and intensity levels. The products already included in your program proposal are marked <strong>In Your Program</strong> and represent the recommended starting point for each timing window.</p>
+  <p>You are welcome to swap any product for another in the same category and level, or select freely based on what your athletes prefer. Circle or check what sounds good and send your selections back to us.</p>
+</div>
+
+<!-- ENERGY -->
+<div class="category-section">
+  <div class="category-header">
+    <span class="category-label">&#9889; Energy &amp; Fueling</span>
+    <span class="category-desc">Best for pre-game &amp; warm-up windows</span>
+  </div>
+
+  <div class="level-group">
+    <div class="level-tag"><span>Level 1 — Light fuel</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="That's It Apple + Mango Fruit Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">That's It Apple + Mango Fruit Bar</div>
+          <div class="product-desc">Simple whole-fruit energy, easy on the stomach before activity</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="That's It Apple + Banana Fruit Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">That's It Apple + Banana Fruit Bar</div>
+          <div class="product-desc">Light natural carbs, no added sugar, allergen friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 2 — Moderate fuel</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="Honey Stinger Original Oat + Honey Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Honey Stinger Original Oat + Honey Bar</div>
+          <div class="product-desc">Sustained carb release from oats and honey, good for longer warmups</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 3 — Higher output fuel</span></div>
+    <div class="product-grid">
+      <div class="product-card in-program" onclick="toggle(this)" data-name="Honey Stinger Cookies &amp; Cream Energy Waffle">
+        <div class="program-badge">In your program</div>
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Honey Stinger Cookies &amp; Cream Waffle</div>
+          <div class="product-desc">Fast-acting energy, recommended pre-game for varsity</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="Honey Stinger Honey Energy Waffle">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Honey Stinger Honey Energy Waffle</div>
+          <div class="product-desc">Same fast-acting fuel, classic honey flavor</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="Throne Sport Coffee French Vanilla Latte">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Throne Sport Coffee French Vanilla Latte</div>
+          <div class="product-desc">Light caffeine, sport-formulated — better for older athletes</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="Throne Sport Coffee Salted Caramel Latte">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Throne Sport Coffee Salted Caramel Latte</div>
+          <div class="product-desc">Light caffeine, sport-formulated — better for older athletes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SUSTAINING -->
+<div class="category-section">
+  <div class="category-header">
+    <span class="category-label">&#128293; Sustaining</span>
+    <span class="category-desc">Best for between sets &amp; mid-game windows</span>
+  </div>
+
+  <div class="level-group">
+    <div class="level-tag"><span>Level 1 — Light sustain</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="OH SNAP! Dilly Bites">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">OH SNAP! Dilly Bites</div>
+          <div class="product-desc">Crunchy pickles with sodium — surprisingly popular with athletes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 2 — Moderate sustain</span></div>
+    <div class="product-grid">
+      <div class="product-card in-program" onclick="toggle(this)" data-name="Mott's Fruit Snacks (Halftime)">
+        <div class="program-badge">In your program</div>
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Mott's Fruit Snacks</div>
+          <div class="product-desc">Quick carb refuel between sets, easy to eat fast</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="RXBar Blueberry Protein Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">RXBar Blueberry Protein Bar</div>
+          <div class="product-desc">Whole food bar with dates and egg whites, good mid-game sustain</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="RXBar Peanut Butter Chocolate Protein Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">RXBar Peanut Butter Chocolate</div>
+          <div class="product-desc">Higher protein mid-game option, popular flavor profile</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="Clif Builder Chocolate Peanut Butter Bar">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Clif Builder Choc. Peanut Butter Bar</div>
+          <div class="product-desc">Dense, filling mid-game bar — better for longer event days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MUSCLE SUPPORT -->
+<div class="category-section">
+  <div class="category-header">
+    <span class="category-label">&#128170; Muscle Support</span>
+    <span class="category-desc">Best for post-game recovery windows</span>
+  </div>
+
+  <div class="level-group">
+    <div class="level-tag"><span>Level 2 — Moderate recovery</span></div>
+    <div class="product-grid">
+      <div class="product-card in-program" onclick="toggle(this)" data-name="Core Power Chocolate Protein Shake 26g">
+        <div class="program-badge">In your program</div>
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Core Power Chocolate Shake 26g</div>
+          <div class="product-desc">Recommended post-game recovery for varsity — 26g protein</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="Core Power Vanilla Protein Shake 26g">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Core Power Vanilla Shake 26g</div>
+          <div class="product-desc">Same recovery profile, vanilla flavor option</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 4 — High recovery</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="Core Power ELITE Chocolate Shake 42g">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">Core Power ELITE Chocolate Shake 42g</div>
+          <div class="product-desc">42g protein — higher output for intensive training days or tournament weekends</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HYDRATION -->
+<div class="category-section">
+  <div class="category-header">
+    <span class="category-label">&#128167; Hydration</span>
+    <span class="category-desc">Best for during warmup, between sets, and post-game</span>
+  </div>
+
+  <div class="level-group">
+    <div class="level-tag"><span>Level 1 — Light hydration</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Fruit Punch Sports Drink">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Fruit Punch</div>
+          <div class="product-desc">Coconut water base with electrolytes, no artificial colors</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Orange Mango Sports Drink">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Orange Mango</div>
+          <div class="product-desc">Coconut water base with electrolytes, no artificial colors</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Strawberry Banana Sports Drink">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Strawberry Banana</div>
+          <div class="product-desc">Coconut water base with electrolytes, no artificial colors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 2 — Moderate hydration</span></div>
+    <div class="product-grid">
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Lyte Tropical Coconut">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Lyte Tropical Coconut</div>
+          <div class="product-desc">Lower sugar, same electrolyte support — good everyday option</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Lyte Peach Mango">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Lyte Peach Mango</div>
+          <div class="product-desc">Lower sugar, same electrolyte support — good everyday option</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="BodyArmor Lyte Blueberry Pomegranate">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">BodyArmor Lyte Blueberry Pomegranate</div>
+          <div class="product-desc">Lower sugar, same electrolyte support — good everyday option</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-group" style="margin-top:14px;">
+    <div class="level-tag"><span>Level 3 — Active electrolyte replacement</span></div>
+    <div class="product-grid">
+      <div class="product-card in-program" onclick="toggle(this)" data-name="LMNT Electrolyte Stick (Citrus Salt)">
+        <div class="program-badge">In your program</div>
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">LMNT Electrolyte Stick — Citrus Salt</div>
+          <div class="product-desc">Recommended between-sets hydration for varsity — high sodium replenishment</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="toggle(this)" data-name="LMNT Black Cherry Lime Sparkling Water">
+        <div class="checkbox"></div>
+        <div class="product-info">
+          <div class="product-name">LMNT Black Cherry Lime Sparkling Water</div>
+          <div class="product-desc">Ready to drink sparkling electrolyte option — same sodium profile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="selection-summary" id="summary">
+  <h3>Your current selections</h3>
+  <div class="selected-list" id="selected-list"></div>
+  <button class="reset-btn" onclick="resetAll()">Clear all selections</button>
+</div>
+
+<div class="footer-note">
+  <strong>In Your Program</strong> items are the dietitian-recommended selections from your current proposal and represent the best fit for each timing window. Swaps within the same category and level will keep your program nutritionally on track. Questions? Reach us at team@wellsnax.com.
+</div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('selected');
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const selected = document.querySelectorAll('.product-card.selected');
+    const summary = document.getElementById('summary');
+    const list = document.getElementById('selected-list');
+    if (selected.length === 0) {
+      summary.classList.remove('visible');
+      return;
+    }
+    summary.classList.add('visible');
+    list.innerHTML = Array.from(selected).map(c => '&#10003; ' + c.dataset.name).join('<br>');
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.product-card.selected').forEach(c => c.classList.remove('selected'));
+    updateSummary();
+  }
+</script>
+
+</body>
+</html>
